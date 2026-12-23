@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тестовое в ЦИАН на Head of Product: презентация</title>
+<meta name="description" content="Платформа сообщений для ЦИАН: 14 вопросов задания, на каждый ответ и схема. Юрий Аксенов.">
+<meta property="og:type" content="article"><meta property="og:title" content="Тестовое в ЦИАН на Head of Product: презентация">
+<meta property="og:description" content="14 вопросов задания, на каждый ответ и схема">
+<meta property="og:image" content="https://aksenovyuri2.github.io/new/prezentaciya/cover.png"><meta property="og:url" content="https://aksenovyuri2.github.io/new/prezentaciya/">
+<style>
+/* Общий каркас слайдов, стиль «Отчёт для инвесторов», холст 1920×1080. Общий файл: в своём слайде его не менять. */
+@font-face{font-family:'Inter Display';font-weight:400;font-display:swap;src:url(fonts/InterDisplay-Regular.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:600;font-display:swap;src:url(fonts/InterDisplay-SemiBold.woff2) format('woff2')}
+:root{--blue:#0468FF;--ink:#0D1B3E;--mute:#5A6680;--line:#C9D1DF}
+.slide,.slide *{box-sizing:border-box;margin:0;padding:0}
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;background:#fff;color:var(--ink);font:400 32px/42px 'Inter Display',Inter,Arial,sans-serif;font-feature-settings:'calt','ss03';text-align:left}
+.slide b,.slide strong{font-weight:600}
+.slide i{font-style:normal}
+.slide ol,.slide ul{list-style:none}
+.slide a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+/* текст ставится по базовой линии: left в px и --y (координата базовой линии первой строки) */
+.slide .t{position:absolute;--lh:42px;line-height:var(--lh);top:calc(var(--y)*1px - var(--lh)/2 - .3637em);white-space:nowrap}
+.slide .r{left:auto!important;text-align:right}
+/* шапка: вопрос слева, раздел и номер справа, ответ крупно */
+.slide .q{left:95px;--y:104;font-size:34px;font-weight:600;color:var(--blue);letter-spacing:-.008em}
+.slide .sec{right:96px;--y:104;font-size:28px;color:var(--mute)}
+.slide .sec b{color:var(--ink);margin-left:22px;display:inline-block;min-width:36px;text-align:right;font-feature-settings:'tnum'}
+.slide h2.t{left:93px;--y:196;--lh:70px;font-size:60px;font-weight:600;letter-spacing:-.022em}
+.slide .lead{left:95px;--y:254;font-size:32px;color:var(--mute)}
+/* размеры текста */
+.slide .h{font-size:36px;font-weight:600;letter-spacing:-.012em}
+.slide .h2s{font-size:44px;font-weight:600;letter-spacing:-.016em;--lh:52px}
+.slide .txt{font-size:32px}
+.slide .cap{font-size:28px;--lh:36px;color:var(--mute)}
+.slide .num{font-size:88px;font-weight:600;letter-spacing:-.028em;--lh:88px}
+.slide .num small{font-size:52px;font-weight:600;letter-spacing:0;margin-left:4px}
+.slide .n{font-size:52px;color:var(--mute);letter-spacing:-.03em;font-feature-settings:'tnum'}
+.slide .mute{color:var(--mute)} .slide .blue{color:var(--blue)} .slide .w{color:#fff}
+/* линейки и заливки: left, top, width, height пишем в style */
+.slide .hr{position:absolute;height:2px;background:var(--ink)}
+.slide .hr.g{background:var(--line)}
+.slide .fill{position:absolute;background:var(--blue)}
+.slide .fill.dark{background:var(--ink)} .slide .fill.grey{background:var(--line)}
+.slide svg.over{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none}
+.slide svg.over .p{fill:none;stroke:var(--ink);stroke-width:4}
+.slide svg.over .p.g{stroke:var(--line)} .slide svg.over .p.w{stroke:#fff} .slide svg.over .p.b{stroke:var(--blue)}
+/* подвал: слева откуда цифры и что предположил, справа подпись */
+.slide .fl{position:absolute;left:96px;top:984px;width:1728px;height:2px;background:var(--ink)}
+.slide .foot{left:96px;--y:1025;--lh:32px;font-size:26px;color:var(--mute)}
+.slide .by{right:96px;--y:1025;--lh:32px;font-size:26px;color:var(--mute)}
+
+/* страница */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9EDF4;font:400 17px/24px 'Inter Display',Inter,Arial,sans-serif;color:var(--ink)}
+.pg-bar{display:flex;justify-content:space-between;gap:24px;width:var(--w);margin:0 auto;padding:16px 0}
+.pg-bar a{color:var(--blue);font-weight:600;text-decoration:none}.pg-bar a:hover{text-decoration:underline}
+.pg-turn{display:none;margin:0}
+:root{--w:min(calc(100vw - 48px),calc((100vh - 48px)*16/9))}
+.pg-fr{position:relative;width:var(--w);aspect-ratio:16/9;margin:0 auto 24px;overflow:hidden;background:#fff;scroll-margin-top:24px}
+.pg-fr>.slide{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,.5))}
+@media (max-width:760px),(max-height:500px){:root{--w:100vw}.pg-fr{margin-bottom:10px;scroll-margin-top:0}.pg-bar{box-sizing:border-box;padding:12px 16px;font-size:15px}}
+@media (max-width:760px) and (orientation:portrait){.pg-turn{display:block;padding:0 16px 12px;font-size:15px;color:var(--mute)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:1920px 1080px;margin:0}body{background:#fff}.pg-bar,.pg-turn{display:none}.pg-fr{width:1920px;height:1080px;aspect-ratio:auto;margin:0;break-after:page;break-inside:avoid}.pg-fr:last-of-type{break-after:auto}.pg-fr>.slide{transform:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#s01 h1.t{left:89px;--y:200;--lh:132px;font-size:122px;font-weight:600;letter-spacing:-.034em}
+#s01 .sub{left:95px;--y:432;--lh:56px;font-size:40px}
+#s01 .role{left:95px;--y:762;--lh:50px;font-size:36px;color:var(--mute)}
+#s01 .role b{color:var(--ink)}
+#s01 .by1{left:94px;--y:968;font-size:40px;color:var(--mute)}
+#s01 .when{right:96px;--y:968;font-size:28px;color:var(--mute)}
+#s01 a{text-decoration:none}
+#s01 .fn{left:1204px;font-size:42px;font-weight:600;letter-spacing:-.014em;color:#fff}
+#s01 .fp{left:1205px;font-size:30px;color:#fff}
+/* 1% = 17,11 px, всего 101; промежуток 6 px взят из ширины */
+#s03 .f{position:absolute;top:344px;height:290px;background:var(--line)}
+#s03 .f.b{background:var(--blue)}
+#s03 .big{font-size:144px;--lh:144px}
+#s03 .big small{font-size:88px}
+#s03 .nm{font-size:32px}
+#s04 .row{position:absolute;left:96px;width:1728px;height:86px}
+#s04 .row .n{left:-4px;--y:59}
+#s04 .row .h{left:92px;--y:57}
+#s04 .row .s{left:432px;--y:56;font-size:30px;color:var(--mute)}
+#s04 .row .bar{position:absolute;left:1152px;top:2px;height:84px;background:var(--blue)}
+#s04 .row .pc{left:1170px;--y:62;font-size:56px;font-weight:600;letter-spacing:-.028em}
+#s04 .row .pc small{font-size:36px;letter-spacing:0;margin-left:3px}
+#s04 .row .wh{--y:56;font-size:28px;color:var(--mute)}
+#s04 .row .wh.in{color:#fff}
+#s04 .row::before{content:'';position:absolute;left:92px;right:0;top:0;height:2px;background:var(--line)}
+#s04 .row.a::before{left:0;background:var(--ink)}
+#s05 .row{position:absolute;left:96px;width:1728px;height:73px}
+#s05 .row::before{content:'';position:absolute;left:92px;right:0;top:0;height:2px;background:var(--line)}
+#s05 .row.a::before{left:0;background:var(--ink)}
+#s05 .row .n{left:-4px;--y:52}
+#s05 .row .h{left:92px;--y:50}
+#s05 .row .s{left:432px;--y:49;font-size:30px}
+#s05 .row .x{left:1112px;--y:49;font-size:30px}
+#s05 .k{position:absolute;width:24px;height:24px;background:var(--blue)}
+#s05 .k.o{background:none;border:3px solid var(--blue)}
+#s05 .row .k{left:1068px;top:27px}
+#s06 .m{position:absolute;top:672px;width:320px;height:200px;background:var(--line)}
+#s06 .m .t{left:22px;--y:54;--lh:44px;font-size:34px}
+#s07 .h{--y:486}
+#s07 .d{--y:538;--lh:36px;font-size:28px;color:var(--mute)}
+#s07 .d i{color:var(--ink)}
+#s08 .cond{font-size:28px;--lh:36px}
+#s08 .big{left:1524px;--lh:66px;font-size:64px;font-weight:600;letter-spacing:-.024em}
+#s09 .row{position:absolute;left:996px;width:828px;height:84px}
+#s09 .row::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
+#s09 .row .n{left:0;--y:57}
+#s09 .row .h{left:66px;--y:55}
+#s09 .f{--lh:74px;font-size:56px;font-weight:600;letter-spacing:-.022em}
+#s10 .b{position:absolute;top:340px;height:236px}
+#s10 .b .h2s{left:24px;--y:70;--lh:58px;font-size:48px}
+#s10 .k{--y:858}
+#s10 .d{--y:910;font-size:32px}
+#s11 .f{position:absolute;left:432px;width:1392px;height:100px}
+#s11 .f .h{left:24px;--y:62}
+#s11 .f .x{left:300px;--y:62;font-size:32px}
+#s11 .f .h2s{left:300px;--y:62;--lh:56px}
+#s11 .s{left:95px}
+#s12 .num.big{font-size:128px;--lh:128px;letter-spacing:-.035em}
+#s12 .num.big small{font-size:74px;margin-left:7px}
+#s13 .big{font-size:160px;--lh:160px;letter-spacing:-.035em}
+#s13 .x{transform:translateX(-50%)}
+#s16 .row{position:absolute;left:96px;width:1728px;height:107px}
+#s16 .row::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
+#s16 .row.a::before{background:var(--ink)}
+#s16 .row .fill{left:520px;top:0;width:464px;height:109px}
+#s16 .row .h{left:-1px;--y:66}
+#s16 .row .o{left:547px;--y:66;font-size:36px;letter-spacing:-.012em}
+#s16 .row .s{left:1027px;--y:65;color:var(--mute)}
+#s17 .ar{width:136px;text-align:center;--y:444}
+#s18 .c{position:absolute;top:350px;width:296px;height:380px;background:var(--line)}
+#s18 .c i{position:absolute;left:0;right:0;bottom:0;background:var(--blue)}
+#s18 .c .num{left:18px}
+#s18 .m{--y:328;font-size:32px;font-weight:600;letter-spacing:-.01em}
+#s18 .d{--y:772;--lh:36px;font-size:28px}
+#s19 .s{font-size:30px}
+#s19 .soft{background:#A9BCE0}
+#s20 .row{position:absolute;left:96px;width:1728px;height:78px}
+#s20 .row::before{content:'';position:absolute;left:92px;right:0;top:0;height:2px;background:var(--line)}
+#s20 .row.a::before{left:0;background:var(--ink)}
+#s20 .row .n{left:-4px;--y:55}
+#s20 .row .h{left:92px;--y:53}
+#s20 .row .s{left:912px;--y:52}
+#s21 .top{--y:366}
+#s21 .share{position:absolute;top:390px;width:804px;height:24px;background:var(--line)}
+#s21 .share i{position:absolute;left:0;top:0;height:24px;background:var(--blue)}
+#s21 .big{--y:556;--lh:150px;font-size:150px;color:var(--blue)}
+#s21 .big small{font-size:88px;margin-left:6px}
+#s22 .b{position:absolute;top:320px;width:296px;height:104px;background:var(--line)}
+#s22 .b .t{left:20px;--y:43;--lh:38px;font-size:30px;font-weight:600;letter-spacing:-.01em}
+#s22 .row{position:absolute;left:96px;width:1728px;height:144px}
+#s22 .row::before{content:'';position:absolute;left:92px;right:0;top:0;height:2px;background:var(--line)}
+#s22 .row.a::before{left:0;background:var(--ink)}
+#s22 .row .n{left:-4px;--y:65}
+#s22 .row .h{left:92px;--y:63;--lh:44px}
+#s22 .row .s{left:420px;--y:63;--lh:40px}
+#s22 .row i{position:absolute;left:1074px;top:2px;width:654px;height:142px;background:var(--blue)}
+#s22 .row .m{left:1094px;--y:63;--lh:44px;font-size:36px;font-weight:600;letter-spacing:-.012em;color:#fff}
+#s24 .row{position:absolute;left:96px;width:1728px;height:122px}
+#s24 .row::before{content:'';position:absolute;left:92px;right:0;top:0;height:2px;background:var(--line)}
+#s24 .row.a::before{left:0;background:var(--ink)}
+#s24 .row .n{left:-4px;--y:77}
+#s24 .row .h{left:92px;--y:75}
+#s24 .row .s{left:624px;--y:74;--lh:40px;color:var(--mute)}
+#s24 .row .m{left:1162px;--y:74;--lh:40px;font-size:32px;font-weight:600;letter-spacing:-.01em}
+#s24 .row .two{--y:54}
+#s25 .row{position:absolute;left:96px;width:1728px;height:58px}
+#s25 .row::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
+#s25 .row.a::before{background:var(--ink)}
+#s25 .row .t{--y:40;font-size:30px}
+#s25 .row .l{left:-1px;font-weight:600;letter-spacing:-.01em}
+#s25 .row .s{left:716px}
+#s25 .row .n{left:1536px;color:var(--ink);letter-spacing:0;font-feature-settings:'calt','ss03'}
+#s25 a.go{--y:920;text-decoration-thickness:2px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="26" refX="21" refY="13" orient="auto"><path d="M0 0L22 13L0 26z" fill="#0D1B3E"/></marker>
+<marker id="ahg" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="26" refX="21" refY="13" orient="auto"><path d="M0 0L22 13L0 26z" fill="#C9D1DF"/></marker>
+<marker id="ahw" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="26" refX="21" refY="13" orient="auto"><path d="M0 0L22 13L0 26z" fill="#fff"/></marker>
+<marker id="ahb" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="26" refX="21" refY="13" orient="auto"><path d="M0 0L22 13L0 26z" fill="#0468FF"/></marker>
+</defs></svg>
+<div class="pg-bar"><span>Юрий Аксенов · тестовое в&nbsp;ЦИАН</span><a href="prezentaciya-cian.pdf">Скачать PDF</a></div>
+<p class="pg-turn">Подписи читаются лучше, если повернуть телефон.</p>
+<main>
+<div class="pg-fr" role="group" aria-label="Слайд 1. Обложка">
+<section class="slide" id="s01">
+<h1 class="t">Одно внимание&nbsp;—<br>одно решение</h1>
+<p class="t sub">Коммуникационная платформа решает, кому, что,<br>где и&nbsp;когда написать: меньше сообщений,<br>но&nbsp;точнее&nbsp;— и&nbsp;прирост целевых действий<br>против контроля</p>
+<p class="t role"><b>Тестовое задание в&nbsp;ЦИАН</b><br>Head of&nbsp;Product «Привлечение и&nbsp;удержание»<br>25&nbsp;слайдов, на&nbsp;каждом вопрос, ответ и&nbsp;схема</p>
+<svg class="over" id="facade">
+<rect x="1176" y="116" width="648" height="192" fill="#0468FF"/><rect x="1176" y="312" width="648" height="192" fill="#0468FF"/><rect x="1176" y="508" width="648" height="192" fill="#0468FF"/><rect x="1176" y="704" width="648" height="192" fill="#0D1B3E"/>
+<g fill="#0349BD"><path d="M1656 154h18v116h-18zM1678 154h34v116h-34zM1740 154h34v116h-34zM1778 154h18v116h-18z"/><path d="M1656 350h18v116h-18zM1678 350h34v116h-34zM1740 350h34v116h-34zM1778 350h18v116h-18z"/><path d="M1656 546h18v116h-18zM1678 546h34v116h-34zM1740 546h34v116h-34zM1778 546h18v116h-18z"/></g>
+<path fill="#fff" d="M1656 742h18v154h-18zM1678 742h34v154h-34z"/><path fill="#0468FF" d="M1740 742h34v116h-34zM1778 742h18v116h-18z"/>
+<rect x="96" y="896" width="1728" height="2" fill="#0D1B3E"/></svg>
+<a href="#s04"><b class="t fn" style="--y:206">Кому и&nbsp;что писать</b><span class="t fp" style="--y:256">слайды 4–10</span></a>
+<a href="#s11"><b class="t fn" style="--y:402">Метрики</b><span class="t fp" style="--y:452">слайды 11–14</span></a>
+<a href="#s15"><b class="t fn" style="--y:598">Команды</b><span class="t fp" style="--y:648">слайды 15–17</span></a>
+<a href="#s18"><b class="t fn" style="--y:794">Запуск</b><span class="t fp" style="--y:844">слайды 18–22</span></a>
+<p class="t by1">Юрий Аксенов</p>
+<p class="t when">Сдано в&nbsp;октябре 2026 на&nbsp;10&nbsp;слайдах, оформлено заново в&nbsp;декабре</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 2. Что сломано?">
+<section class="slide" id="s02">
+<p class="t q">Что сломано?</p><p class="t sec">Задача <b>2</b></p>
+<h2 class="t">Команды направлений пишут одному человеку порознь.<br>Пусть они предлагают, а&nbsp;платформа решает, что дойдёт</h2>
+
+<p class="t h" style="left:95px;--y:366">Сейчас</p>
+<b class="t" style="left:95px;--y:430;font-size:30px">Аренда</b><span class="t cap" style="left:312px;--y:430">«Похожие квартиры рядом»</span>
+<b class="t" style="left:95px;--y:492;font-size:30px">Новостройки</b><span class="t cap" style="left:312px;--y:492">«Старт продаж в&nbsp;ЖК»</span>
+<b class="t" style="left:95px;--y:554;font-size:30px">Вторичка</b><span class="t cap" style="left:312px;--y:554">«Цена снизилась»</span>
+<b class="t" style="left:95px;--y:616;font-size:30px">Ипотека</b><span class="t cap" style="left:312px;--y:616">«Ставка для вас снизилась»</span>
+<b class="t" style="left:95px;--y:678;font-size:30px">Маркетинг</b><span class="t cap" style="left:312px;--y:678">«Бренд-кампания»</span>
+<div class="fill dark" style="left:744px;top:396px;width:156px;height:306px"></div>
+<b class="t w" style="left:764px;--y:442;--lh:36px;font-size:30px">один<br>человек</b>
+
+<p class="t h" style="left:1019px;--y:366">Предлагаю</p>
+<b class="t" style="left:1019px;--y:430;font-size:30px">Аренда</b>
+<b class="t" style="left:1019px;--y:492;font-size:30px">Новостройки</b>
+<b class="t" style="left:1019px;--y:554;font-size:30px">Вторичка</b>
+<b class="t" style="left:1019px;--y:616;font-size:30px">Ипотека</b>
+<b class="t" style="left:1019px;--y:678;font-size:30px">Маркетинг</b>
+<div class="fill" style="left:1260px;top:396px;width:204px;height:306px"></div>
+<b class="t w" style="left:1280px;--y:442;font-size:30px">Платформа</b>
+<b class="t" style="left:1478px;--y:492;--lh:36px;font-size:28px;letter-spacing:-.012em">«Цена<br>снизилась»</b>
+<div class="fill dark" style="left:1668px;top:396px;width:156px;height:306px"></div>
+<b class="t w" style="left:1688px;--y:442;--lh:36px;font-size:30px">один<br>человек</b>
+
+<svg class="over"><path class="p" d="M692 420H738" marker-end="url(#ah)"/><path class="p" d="M612 482H738" marker-end="url(#ah)"/><path class="p" d="M560 544H738" marker-end="url(#ah)"/><path class="p" d="M694 606H738" marker-end="url(#ah)"/><path class="p" d="M575 668H738" marker-end="url(#ah)"/>
+<path class="p" d="M1141 420H1260M1222 482H1260M1169 544H1260M1153 606H1260M1188 668H1260"/>
+<path class="p w" d="M1286 544H1464"/><rect x="1280" y="535" width="18" height="18" fill="#fff"/>
+<path class="p" d="M1464 544H1662" marker-end="url(#ah)"/></svg>
+
+<div class="hr" style="left:96px;top:756px;width:1728px"></div>
+<b class="t num" style="left:92px;--y:858">14<small>%</small></b><p class="t cap" style="left:95px;--y:908">получателей: три и&nbsp;больше<br>рекламных сообщений в&nbsp;сутки</p>
+<b class="t num" style="left:524px;--y:858">35<small>%</small></b><p class="t cap" style="left:527px;--y:908">получателей есть сразу<br>у&nbsp;двух команд и&nbsp;больше</p>
+<b class="t num" style="left:956px;--y:858">60<small>%</small></b><p class="t cap" style="left:959px;--y:908">видов рассылок идут мимо<br>общего инструмента</p>
+<b class="t num" style="left:1388px;--y:858">30<small>%</small></b><p class="t cap" style="left:1391px;--y:908">кампаний без корректной<br>контрольной группы</p>
+
+<div class="fl"></div><p class="t foot">Проценты условные, из&nbsp;задания. Сообщения придумал для примера</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 3. За что платят ЦИАН?">
+<section class="slide" id="s03">
+<p class="t q">За&nbsp;что платят ЦИАН?</p><p class="t sec">Задача <b>3</b></p>
+<h2 class="t">За&nbsp;размещение и&nbsp;звонки, поэтому пользу рассылок<br>считаю в&nbsp;звонках и&nbsp;заявках</h2>
+
+<p class="t cap" style="left:95px;--y:326">доли выручки ЦИАН</p>
+<div class="f b" style="left:96px;width:849px"></div><div class="f b" style="left:951px;width:525px"></div>
+<div class="f" style="left:1482px;width:199px"></div><div class="f" style="left:1687px;width:45px"></div><div class="f" style="left:1738px;width:86px"></div>
+<b class="t num big w" style="left:117px;--y:540">50<small>%</small></b><span class="t nm w" style="left:123px;--y:602">размещение объявлений</span>
+<b class="t num big w" style="left:972px;--y:540">31<small>%</small></b><span class="t nm w" style="left:978px;--y:602">звонки застройщикам</span>
+<b class="t num" style="left:1500px;--y:540">12<small>%</small></b><span class="t nm" style="left:1504px;--y:578;--lh:30px;font-size:26px">медийная<br>реклама</span>
+
+<svg class="over"><path class="p" d="M98 648V668H1474V648"/><path class="p" style="stroke-width:2" d="M1710 640V686H1694M1781 640V772H1694"/></svg>
+<b class="t" style="left:1504px;--y:696;font-size:26px">3%</b><span class="t" style="left:1552px;--y:696;--lh:36px;font-size:26px">сделки<br>и&nbsp;ипотека</span>
+<b class="t" style="left:1504px;--y:782;font-size:26px">5%</b><span class="t" style="left:1552px;--y:782;font-size:26px">остальное</span>
+
+<p class="t" style="left:95px;--y:756;--lh:48px;font-size:36px">Риелтор размещает объявление ради звонков,<br>застройщик платит за&nbsp;сам звонок</p>
+<b class="t num big" style="left:945px;--y:838">22,6<small style="font-size:72px;margin-left:22px">тыс.&nbsp;₽</small></b>
+<p class="t" style="left:951px;--y:900;--lh:42px;font-size:32px">приносит в&nbsp;среднем один звонок<br>в&nbsp;новостройку</p>
+<div class="fl"></div><p class="t foot"><a href="https://ir.ciangroup.ru/files/ru/cian-q2-2026-financial-results-rus.pdf">Отчёт ЦИАН, 1-е полугодие 2026</a>, доли с&nbsp;округлением. Вывод про звонки мой</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 4. Как делить людей?">
+<section class="slide" id="s04">
+<p class="t q">Как делить людей?</p><p class="t sec">Кому и&nbsp;что писать <b>4</b></p>
+<h2 class="t">По&nbsp;этапу: его видно по&nbsp;действиям в&nbsp;продукте</h2>
+<p class="t lead">Ещё важны роль, направление, активность, цена звонка и&nbsp;заявки, согласие</p>
+<p class="t cap" style="left:527px;--y:326">признак</p><p class="t cap" style="left:1247px;--y:326">на&nbsp;какую выручку влияет</p>
+<div class="row a" style="top:346px"><span class="t n">01</span><b class="t h">Новый</b><span class="t s">зарегистрировался</span></div>
+<div class="row" style="top:432px"><span class="t n">02</span><b class="t h">Присматривается</b><span class="t s">смотрит, поиск не&nbsp;сохранил</span><i class="bar" style="width:138px"></i><b class="t pc" style="left:1306px">12<small>%</small></b><span class="t wh" style="left:1416px">медийная реклама</span></div>
+<div class="row" style="top:518px"><span class="t n">03</span><b class="t h">Активно ищет</b><span class="t s">сохранил поиск, от&nbsp;трёх визитов в&nbsp;неделю</span><i class="bar" style="width:576px"></i><b class="t pc w">50<small>%</small></b><span class="t wh in" style="left:1296px">размещение</span></div>
+<div class="row" style="top:604px"><span class="t n">04</span><b class="t h">Звонит и&nbsp;смотрит</b><span class="t s">позвонил или написал в&nbsp;чат</span><i class="bar" style="width:357px"></i><b class="t pc w">31<small>%</small></b><span class="t wh in" style="left:1282px;--y:41;--lh:30px;font-size:26px">звонки<br>застройщикам</span></div>
+<div class="row" style="top:690px"><span class="t n">05</span><b class="t h">Ипотека и&nbsp;сделка</b><span class="t s">подал заявку</span><i class="bar" style="width:35px"></i><b class="t pc" style="left:1203px">3<small>%</small></b><span class="t wh" style="left:1294px">сделки, ипотека</span></div>
+<div class="row" style="top:776px"><span class="t n">06</span><b class="t h">Живёт</b><span class="t s">удалил поиск или ответил «нашёл»</span></div>
+<div class="row" style="top:862px"><span class="t n">07</span><b class="t h">Снова нужно</b><span class="t s">смотрит оценку квартиры, продаёт, ищет новую</span></div>
+<svg class="over"><path class="p" d="M82 902H52V559H80" marker-end="url(#ah)"/></svg>
+<div class="fl"></div><p class="t foot">Доли: <a href="https://ir.ciangroup.ru/files/ru/cian-q2-2026-financial-results-rus.pdf">отчёт ЦИАН, 1-е полугодие 2026</a>. Привязка к&nbsp;этапам и&nbsp;границы — предположение</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 5. Что слать, чего не слать?">
+<section class="slide" id="s05">
+<p class="t q">Что слать, чего не&nbsp;слать?</p><p class="t sec">Кому и&nbsp;что писать <b>5</b></p>
+<h2 class="t">Каждому этапу своё. Из&nbsp;шести запретов<br>три проверяем экспериментом</h2>
+<p class="t cap" style="left:527px;--y:341">шлём</p><p class="t cap" style="left:1207px;--y:341">не&nbsp;шлём</p>
+<i class="k" style="left:1460px;top:319px"></i><p class="t cap" style="left:1496px;--y:341">правило</p>
+<i class="k o" style="left:1646px;top:319px"></i><p class="t cap r" style="right:96px;--y:341">проверяем</p>
+<div class="row a" style="top:360px"><span class="t n">01</span><b class="t h">Новый</b><span class="t s">вопрос, что ищет</span><i class="k"></i><span class="t x">рекламу до&nbsp;согласия</span></div>
+<div class="row" style="top:433px"><span class="t n">02</span><b class="t h">Присматривается</b><span class="t s">предложение сохранить поиск</span><i class="k o"></i><span class="t x">другую рекламу, срочные пуши</span></div>
+<div class="row" style="top:506px"><span class="t n">03</span><b class="t h">Активно ищет</b><span class="t s">новое по&nbsp;поиску</span><i class="k"></i><span class="t x">рекламу другого направления без повода</span></div>
+<div class="row" style="top:579px"><span class="t n">04</span><b class="t h">Звонит и&nbsp;смотрит</b><span class="t s">похожие, если объявление сняли</span><i class="k o"></i><span class="t x">рекламу 48&nbsp;часов после звонка</span></div>
+<div class="row" style="top:652px"><span class="t n">05</span><b class="t h">Ипотека и&nbsp;сделка</b><span class="t s">статусы, документы, сроки</span><i class="k o"></i><span class="t x">рекламу, пока идёт сделка</span></div>
+<div class="row" style="top:725px"><span class="t n">06</span><b class="t h">Живёт</b><span class="t s">оценку квартиры</span><i class="k"></i><span class="t x">новые квартиры</span></div>
+<div class="row" style="top:798px"><span class="t n">07</span><b class="t h">Снова нужно</b><span class="t s">предложение разместить объявление</span></div>
+<div class="row a" style="top:871px"><b class="t h">Замолчал</b><span class="t s">«Вы&nbsp;ещё ищете?»</span></div>
+<div class="fl"></div><p class="t foot" style="--lh:30px">Замолчал — не&nbsp;заходил 21&nbsp;день в&nbsp;аренде или 45 в&nbsp;покупке. Эти сроки и&nbsp;48&nbsp;часов — предположение.<br>Пуш с&nbsp;конкретным объявлением дал на&nbsp;4,48% больше целевых действий, чем общий: <a href="https://habr.com/ru/companies/cian/articles/1087358/">блог ЦИАН, 09.2026</a></p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 6. Что писать продавцу и риелтору?">
+<section class="slide" id="s06">
+<p class="t q">Что писать продавцу и&nbsp;риелтору?</p><p class="t sec">Кому и&nbsp;что писать <b>6</b></p>
+<h2 class="t">Подсказки, что сделать с&nbsp;объявлением, и&nbsp;один вопрос</h2>
+<p class="t lead">Размещение даёт половину выручки ЦИАН, поэтому пишем и&nbsp;тем, кто размещает</p>
+<b class="t h" style="left:95px;--y:424;--lh:44px">Объявление<br>отклонили</b><div class="m" style="left:96px"><p class="t">что исправить</p></div>
+<b class="t h" style="left:447px;--y:424;--lh:44px">Семь дней<br>без звонков</b><div class="m" style="left:448px"><p class="t">поправить<br>цену, фото,<br>продвижение</p></div>
+<b class="t h" style="left:799px;--y:424;--lh:44px">Цена выше<br>рынка</b><div class="m" style="left:800px"><p class="t">сравнить<br>с&nbsp;оценкой</p></div>
+<b class="t h" style="left:1151px;--y:424;--lh:44px">Срок размещения<br>кончается</b><div class="m" style="left:1152px"><p class="t">продлить</p></div>
+<b class="t h" style="left:1503px;--y:424;--lh:44px">Снял<br>объявление</b><div class="m" style="left:1504px"><p class="t">«Продали<br>через ЦИАН?»</p></div>
+<p class="t cap" style="left:95px;--y:372">повод</p><p class="t cap" style="left:162px;--y:622">что пишем</p>
+<svg class="over"><path class="p" d="M96 524H1822" marker-end="url(#ah)"/><path class="p b" d="M132 524V666" marker-end="url(#ahb)"/><rect x="120" y="512" width="24" height="24" fill="#0468FF"/><path class="p b" d="M484 524V666" marker-end="url(#ahb)"/><rect x="472" y="512" width="24" height="24" fill="#0468FF"/><path class="p b" d="M836 524V666" marker-end="url(#ahb)"/><rect x="824" y="512" width="24" height="24" fill="#0468FF"/><path class="p b" d="M1188 524V666" marker-end="url(#ahb)"/><rect x="1176" y="512" width="24" height="24" fill="#0468FF"/><path class="p b" d="M1540 524V666" marker-end="url(#ahb)"/><rect x="1528" y="512" width="24" height="24" fill="#0468FF"/></svg>
+<div class="fl"></div><p class="t foot" style="--lh:30px">Половина выручки: <a href="https://ir.ciangroup.ru/files/ru/cian-q2-2026-financial-results-rus.pdf">отчёт ЦИАН, 1-е полугодие 2026</a>. Семь дней — предположение.<br>Рассылки риелторам перейдут на&nbsp;платформу позже, слайд 20</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 7. Кому, что, куда и когда писать?">
+<section class="slide" id="s07">
+<p class="t q">Кому, что, куда и&nbsp;когда писать?</p><p class="t sec">Кому и&nbsp;что писать <b>7</b></p>
+<h2 class="t">Четыре вопроса перед каждой рекламой</h2>
+<p class="t lead">На&nbsp;любом можно остановиться и&nbsp;не&nbsp;отправлять</p>
+<p class="t" style="left:95px;--y:486;--lh:42px;font-size:32px">команда<br>предлагает<br>рекламу</p>
+<span class="t n" style="left:326px;--y:411">01</span><b class="t h" style="left:357px">Кому?</b><p class="t d" style="left:358px">есть&nbsp;ли согласие,<br>на&nbsp;каком этапе</p>
+<span class="t n" style="left:626px;--y:411">02</span><b class="t h" style="left:657px">Что?</b><p class="t d" style="left:658px">одно сообщение,<br>если предложили<br>несколько</p>
+<span class="t n" style="left:926px;--y:411">03</span><b class="t h" style="left:957px">Куда?</b><p class="t d" style="left:958px">в&nbsp;приложении<br><i>→ уведомление</i></p><p class="t d" style="left:958px;--y:626">вне приложения,<br>если срочно<br><i>→ пуш</i></p><p class="t d" style="left:958px;--y:750">пуш выключен<br><i>→ письмо</i></p>
+<span class="t n" style="left:1226px;--y:411">04</span><b class="t h" style="left:1257px">Когда?</b><p class="t d" style="left:1258px">не&nbsp;с&nbsp;22:00 до&nbsp;8:00,<br>несрочное —<br>в&nbsp;его привычный час</p>
+<div class="fill" style="left:1560px;top:344px;width:264px;height:606px"></div><b class="t h2s w" style="left:1582px;--y:486">отправить</b>
+<div class="fill grey" style="left:318px;top:854px;width:1218px;height:96px"></div><b class="t h2s" style="left:356px;--y:916">не&nbsp;отправлять</b>
+<svg class="over"><rect x="96" y="380" width="24" height="24" fill="#0D1B3E"/><path class="p" d="M120 392H316"/><path class="p" d="M404 392H616"/><path class="p g" d="M334 430V848" marker-end="url(#ahg)"/><path class="p" d="M704 392H916"/><path class="p g" d="M634 430V848" marker-end="url(#ahg)"/><path class="p" d="M1004 392H1216"/><path class="p g" d="M934 430V848" marker-end="url(#ahg)"/><path class="p" d="M1304 392H1554" marker-end="url(#ah)"/><path class="p g" d="M1234 430V848" marker-end="url(#ahg)"/></svg>
+<div class="fl"></div><p class="t foot" style="--lh:30px">Реклама — всё, кроме сервисных сообщений и&nbsp;подписок человека: они идут вне очереди.<br>Ночные часы — предположение. Час пуша уже подбирает алгоритм: <a href="https://ir.ciangroup.ru/files/ru/cian-q2-2026-financial-results-rus.pdf">отчёт ЦИАН, 1-е полугодие 2026</a></p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 8. Как не надоесть?">
+<section class="slide" id="s08">
+<p class="t q">Как не&nbsp;надоесть?</p><p class="t sec">Кому и&nbsp;что писать <b>8</b></p>
+<h2 class="t">Массовую рассылку сначала пробуем на&nbsp;части людей.<br>Реже пишем только тем, кто перегружен или не&nbsp;читает</h2>
+
+<p class="t h" style="left:95px;--y:366">Пробная отправка</p>
+<div class="fill grey" style="left:96px;top:396px;width:164px;height:432px"></div>
+<div class="fill dark" style="left:96px;top:396px;width:164px;height:112px"></div>
+<b class="t w" style="left:116px;--y:445;--lh:38px;font-size:32px">часть<br>людей</b><p class="t" style="left:116px;--y:552;font-size:26px">остальные</p>
+<p class="t" style="left:329px;--y:463;font-size:32px">отклик и&nbsp;отписки<br>против обычных<br>для канала</p>
+<b class="t cond" style="left:638px;--y:438">не&nbsp;хуже</b>
+<b class="t cond" style="left:638px;--y:706">хуже</b>
+<div class="fill" style="left:784px;top:396px;width:252px;height:200px"></div>
+<b class="t h w" style="left:808px;--y:463">уходит<br>остальным</b>
+<div class="fill grey" style="left:784px;top:628px;width:252px;height:200px"></div>
+<b class="t h" style="left:808px;--y:695">остальные<br>не&nbsp;получат</b>
+<svg class="over"><path class="p" d="M260 452H315" marker-end="url(#ah)"/><path class="p" d="M596 452H778" marker-end="url(#ah)"/><path class="p" d="M622 452V720H778" marker-end="url(#ah)"/></svg>
+
+<p class="t h" style="left:1169px;--y:366">Реже, но&nbsp;не&nbsp;всем</p>
+<div class="hr" style="left:1170px;top:396px;width:654px"></div>
+<p class="t" style="left:1169px;--y:463;font-size:31px;letter-spacing:-.008em">5% людей, которым<br>за&nbsp;неделю пришло<br>больше всего рекламы</p>
+<b class="t big" style="--y:463">вдвое<br>реже</b>
+<div class="hr g" style="left:1170px;top:628px;width:654px"></div>
+<p class="t" style="left:1169px;--y:695;font-size:32px">14&nbsp;дней ничего<br>не&nbsp;открывал</p>
+<b class="t big" style="--y:695">раз<br>в&nbsp;неделю</b>
+
+<div class="hr" style="left:96px;top:876px;width:1728px"></div>
+<p class="t" style="left:95px;--y:941;font-size:30px"><b>Т-Банк</b> придержал рекламу у&nbsp;4% самых раздражённых клиентов: отказов от&nbsp;неё на&nbsp;5% меньше, чем в&nbsp;контрольной группе</p>
+<div class="fl"></div><p class="t foot">Пороги — предположение, считаем в&nbsp;каждом канале отдельно. <a href="https://habr.com/ru/companies/tbank/articles/838148/">Т-Банк, 08.2024</a></p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 9. Как командам делить внимание человека?">
+<section class="slide" id="s09">
+<p class="t q">Как командам делить внимание человека?</p><p class="t sec">Кому и&nbsp;что писать <b>9</b></p>
+<h2 class="t">Квота по&nbsp;целям бизнеса и&nbsp;доходу.<br>Спор за&nbsp;человека решают пять правил</h2>
+
+<p class="t h" style="left:95px;--y:366">Квота направления</p>
+<p class="t cap" style="left:95px;--y:412">объём рекламы в&nbsp;канале на&nbsp;квартал</p>
+<div class="fill" style="left:96px;top:440px;width:716px;height:226px"></div>
+<b class="t f w" style="left:118px;--y:516">по&nbsp;целям бизнеса<br>и&nbsp;добавленному доходу</b><p class="t w" style="left:120px;--y:642;font-size:28px">которого без рассылок не&nbsp;было&nbsp;бы</p>
+<p class="t" style="left:95px;--y:723;font-size:30px">доход не&nbsp;мерили — по&nbsp;целям</p>
+<div class="hr g" style="left:96px;top:756px;width:716px"></div>
+<p class="t" style="left:95px;--y:813;font-size:30px">израсходовало квоту — пропускает других</p>
+
+<p class="t h" style="left:931px;--y:366">Две команды хотят написать одному человеку</p>
+<p class="t cap" style="left:931px;--y:412">первый — кто выше в&nbsp;списке</p>
+<div class="row" style="top:440px"><span class="t n">1</span><b class="t h">сервисное или подписка</b></div>
+<div class="row" style="top:524px"><span class="t n">2</span><b class="t h">оплачено застройщиком</b></div>
+<div class="row" style="top:608px"><span class="t n">3</span><b class="t h">направление не&nbsp;добрало квоту</b></div>
+<div class="row" style="top:692px"><span class="t n">4</span><b class="t h">сообщение раньше устареет</b></div>
+<div class="row" style="top:776px"><span class="t n">5</span><b class="t h">добавит больше дохода</b></div>
+<div class="hr" style="left:932px;top:440px;width:892px"></div>
+<svg class="over"><path class="p" d="M945 462V846" marker-end="url(#ah)"/></svg>
+
+<div class="hr" style="left:96px;top:876px;width:1728px"></div>
+<p class="t" style="left:95px;--y:941;font-size:30px"><b>Аукцион,</b> где решают рубли, отложил: всегда победят новостройки</p>
+<div class="fl"></div><p class="t foot" style="--lh:30px">Моё предложение. Продаёт&nbsp;ли ЦИАН рассылки застройщикам, снаружи не&nbsp;видно.<br>Верхняя и&nbsp;нижняя планка числа сообщений есть у&nbsp;<a href="https://kod.ru/marketingovy-optimizator-gazprombank">Газпромбанка, 11.2024</a></p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 10. Как выбрать лучшее сообщение?">
+<section class="slide" id="s10">
+<p class="t q">Как выбрать лучшее сообщение?</p><p class="t sec">Кому и&nbsp;что писать <b>10</b></p>
+<h2 class="t">Неподходящее отсекаем,<br>остальное сравниваем по&nbsp;доходу за&nbsp;вычетом потерь</h2>
+
+<div class="fill b" style="left:96px;width:624px"><b class="t h2s w">звонки и&nbsp;заявки,<br>которых без сообщения<br>не&nbsp;было&nbsp;бы</b></div>
+<div class="fill grey b" style="left:800px;width:288px"><b class="t h2s">цена<br>действия</b></div>
+<div class="fill grey b" style="left:1168px;width:288px"><b class="t h2s">стоимость<br>отправки</b></div>
+<div class="fill grey b" style="left:1536px;width:288px"><b class="t h2s">потери<br>от&nbsp;отписок</b></div>
+<svg class="over"><path d="M746 444L774 472M774 444L746 472M1108 458H1148M1476 458H1516" fill="none" stroke="#0D1B3E" stroke-width="6"/>
+<path class="p" d="M98 592V614H1822V592"/></svg>
+<b class="t h2s" style="left:94px;--y:680">Меньше нуля — не&nbsp;шлём</b><p class="t" style="left:823px;--y:680;font-size:32px">Спорят две команды: сначала правила слайда&nbsp;9, доход последним</p>
+
+<div class="hr" style="left:96px;top:752px;width:1728px"></div>
+<p class="t cap" style="left:95px;--y:798">что за&nbsp;что отвечает</p>
+<b class="t h2s k" style="left:95px">Этап и&nbsp;согласие</b><p class="t d" style="left:95px">решают, кому писать</p>
+<b class="t h2s k" style="left:527px">Доход</b><p class="t d" style="left:527px">выбирает сообщение</p>
+<b class="t h2s k" style="left:959px">Частота</b><p class="t d" style="left:959px">не&nbsp;даёт надоесть</p>
+<b class="t h2s k" style="left:1391px">Пробная отправка</b><p class="t d" style="left:1391px">отсеивает плохую рассылку</p>
+<div class="fl"></div><p class="t foot" style="--lh:30px">Формула моя. Цена действия — сколько ЦИАН зарабатывает на&nbsp;звонке или заявке. Где её&nbsp;нет, сравниваем<br>сами звонки и&nbsp;заявки. Потери от&nbsp;отписок — доход от&nbsp;тех, кому больше не&nbsp;напишем</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 11. Какая метрика главная?">
+<section class="slide" id="s11">
+<p class="t q">Какая метрика главная?</p><p class="t sec">Метрики <b>11</b></p>
+<h2 class="t">Добавленный доход минус расходы на&nbsp;каналы<br>и&nbsp;потери от&nbsp;отписок</h2>
+
+<b class="t h2s s" style="--y:398">Квартал</b>
+<div class="fill f" style="top:336px;height:204px"><b class="t h w">главная</b><b class="t h2s w">на&nbsp;сколько больше приносят люди, которым<br>шлют рекламу, чем такая&nbsp;же группа без неё,<br>минус эти расходы и&nbsp;потери</b></div>
+<b class="t h2s s" style="--y:610">Месяц</b>
+<div class="fill grey f" style="top:548px"><b class="t h">рабочая</b><p class="t x">добавленные звонки и&nbsp;заявки за&nbsp;28&nbsp;дней</p></div>
+<b class="t h2s s" style="--y:718">День</b>
+<div class="fill grey f" style="top:656px"><b class="t h">ограничители</b><p class="t x">отписки, жалобы, выключенные пуши</p></div>
+<b class="t h2s s" style="--y:826">Рассылка</b>
+<div class="fill grey f" style="top:764px"><b class="t h">порог</b><p class="t x">остановится сама, если отписок в&nbsp;полтора раза больше, чем сейчас</p></div>
+<div class="hr" style="left:96px;top:876px;width:1728px"></div>
+<p class="t h2s s mute" style="--y:942;font-weight:400">Диагностика</p>
+<p class="t mute" style="left:456px;--y:942;font-size:32px">открытия и&nbsp;клики помогают искать причину, но&nbsp;это не&nbsp;цель</p>
+
+<div class="fl"></div><p class="t foot" style="--lh:30px">28&nbsp;дней и&nbsp;порог остановки — предположение. Почему не&nbsp;быстрые продажи: у&nbsp;МегаФона (<a href="https://habr.com/ru/companies/megafon/articles/773722/">11.2023</a>) тариф<br>в&nbsp;тесте продавался хорошо, а&nbsp;через три месяца выручка на&nbsp;абонента была ниже, чем у&nbsp;контрольной группы</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 12. Как измерить прирост?">
+<section class="slide" id="s12">
+<p class="t q">Как измерить прирост?</p><p class="t sec">Метрики <b>12</b></p>
+<h2 class="t">Сравнить с&nbsp;теми, кому не&nbsp;слали рекламу</h2>
+
+<div class="fill" style="left:96px;top:304px;width:528px;height:140px"></div>
+<div class="fill grey" style="left:96px;top:444px;width:528px;height:306px"></div>
+<div class="fill grey" style="left:696px;top:444px;width:528px;height:306px"></div>
+<div class="hr" style="left:96px;top:750px;width:1128px"></div>
+<b class="t h2s blue" style="left:695px;--y:390">добавила реклама</b>
+<b class="t h" style="left:124px;--y:674">получают рекламу</b>
+<b class="t h" style="left:724px;--y:674">такая&nbsp;же группа<br>без рекламы</b>
+<svg class="over"><path class="p b" d="M636 306H658V442H636M658 374H682"/></svg>
+
+<b class="t num big" style="left:1290px;--y:397">60<small>%</small></b>
+<p class="t txt" style="left:1295px;--y:470">целевых действий после<br>рассылок совершают те,<br>кто и&nbsp;так был активен<br>последние три дня</p>
+<div class="hr g" style="left:1296px;top:654px;width:528px"></div>
+<b class="t txt" style="left:1295px;--y:706">Клик не&nbsp;скажет, позвонил&nbsp;бы<br>человек без рассылки</b>
+
+<div class="hr" style="left:96px;top:816px;width:1728px"></div>
+<p class="t cap" style="left:95px;--y:866">что сравниваем</p>
+<b class="t h" style="left:95px;--y:922">доход</b>
+<b class="t h" style="left:695px;--y:922">звонки и&nbsp;заявки на&nbsp;человека</b>
+<b class="t h" style="left:1295px;--y:922">вернулся&nbsp;ли он&nbsp;за&nbsp;неделю</b>
+
+<div class="fl"></div><p class="t foot">60% из&nbsp;условия задания. Высота столбцов условная</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 13. Что не должно стать хуже?">
+<section class="slide" id="s13">
+<p class="t q">Что не&nbsp;должно стать хуже?</p><p class="t sec">Метрики <b>13</b></p>
+<h2 class="t">Отписки, жалобы, выключенные пуши.<br>Плохая рассылка останавливается сама</h2>
+
+<b class="t h" style="left:95px;--y:536">отписок на&nbsp;тысячу пушей</b>
+<b class="t num big r" style="right:772px;--y:466">2,5</b><p class="t txt r" style="right:772px;--y:536">сейчас</p>
+<b class="t num big r blue" style="right:228px;--y:466">3,75</b><p class="t txt r" style="right:228px;--y:536">рассылка останавливается</p>
+<div class="fill dark" style="left:96px;top:568px;width:1080px;height:84px"></div>
+<div class="fill grey" style="left:1176px;top:568px;width:540px;height:84px"></div>
+<div class="fill" style="left:1716px;top:568px;width:108px;height:84px"></div>
+<div class="fill dark" style="left:1172px;top:350px;width:4px;height:218px"></div>
+<div class="fill" style="left:1716px;top:350px;width:4px;height:218px"></div>
+<p class="t cap" style="left:95px;--y:692">0</p><p class="t cap x" style="left:528px;--y:692">1</p><p class="t cap x" style="left:960px;--y:692">2</p><p class="t cap x" style="left:1392px;--y:692">3</p><p class="t cap r" style="right:96px;--y:692">4</p>
+
+<div class="hr" style="left:96px;top:760px;width:1728px"></div>
+<b class="t h" style="left:95px;--y:820">Каждый день</b><p class="t txt" style="left:95px;--y:874">сравниваем новые<br>правила со&nbsp;старыми</p>
+<b class="t h" style="left:695px;--y:820">Стало хуже</b><p class="t txt" style="left:695px;--y:874">запуск на&nbsp;ступень назад<br>и&nbsp;разбор, слайд 18</p>
+<b class="t h" style="left:1295px;--y:820">Почему уходят</b><p class="t txt" style="left:1295px;--y:874">спрашиваем при отписке,<br>смотрим час, тип и&nbsp;частоту</p>
+
+<div class="fl"></div><p class="t foot" style="--lh:30px">2,5 на&nbsp;тысячу — это 0,25% из&nbsp;задания. Порог — предположение, случайный скачок не&nbsp;в&nbsp;счёт.<br>Новые правила — платформа решает, что дойдёт до&nbsp;человека</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 14. Какие нужны контрольные группы?">
+<section class="slide" id="s14">
+<p class="t q">Какие нужны контрольные группы?</p><p class="t sec">Метрики <b>14</b></p>
+<h2 class="t">Одна без рекламы, другая на&nbsp;старых правилах,<br>остальные у&nbsp;направлений, каналов и&nbsp;рассылок</h2>
+
+<b class="t txt" style="left:95px;--y:369;font-size:30px">Без рекламы</b>
+<b class="t txt" style="left:95px;--y:421;font-size:30px">Старые правила</b>
+<b class="t txt blue" style="left:95px;--y:473;font-size:30px">Новые правила</b>
+<svg class="over"><path fill="#0D1B3E" d="M360 346h24v24h-24zM392 346h24v24h-24zM424 346h24v24h-24zM456 346h24v24h-24zM488 346h24v24h-24zM520 346h24v24h-24zM552 346h24v24h-24zM584 346h24v24h-24zM616 346h24v24h-24zM648 346h24v24h-24zM680 346h24v24h-24zM712 346h24v24h-24zM744 346h24v24h-24zM776 346h24v24h-24zM808 346h24v24h-24zM840 346h24v24h-24zM872 346h24v24h-24zM904 346h24v24h-24zM936 346h24v24h-24zM968 346h24v24h-24z"/><path fill="#C9D1DF" d="M360 398h24v24h-24zM392 398h24v24h-24zM424 398h24v24h-24zM456 398h24v24h-24zM488 398h24v24h-24zM520 398h24v24h-24zM552 398h24v24h-24zM584 398h24v24h-24zM616 398h24v24h-24zM648 398h24v24h-24zM680 398h24v24h-24zM712 398h24v24h-24zM744 398h24v24h-24zM776 398h24v24h-24zM808 398h24v24h-24zM840 398h24v24h-24zM872 398h24v24h-24zM904 398h24v24h-24zM936 398h24v24h-24zM968 398h24v24h-24z"/><path fill="#0468FF" d="M360 450h24v24h-24zM392 450h24v24h-24zM424 450h24v24h-24zM456 450h24v24h-24zM488 450h24v24h-24zM520 450h24v24h-24zM552 450h24v24h-24zM584 450h24v24h-24zM616 450h24v24h-24zM648 450h24v24h-24zM680 450h24v24h-24zM712 450h24v24h-24zM744 450h24v24h-24zM776 450h24v24h-24zM808 450h24v24h-24zM840 450h24v24h-24zM872 450h24v24h-24zM904 450h24v24h-24zM936 450h24v24h-24zM968 450h24v24h-24zM360 482h24v24h-24zM392 482h24v24h-24zM424 482h24v24h-24zM456 482h24v24h-24zM488 482h24v24h-24zM520 482h24v24h-24zM552 482h24v24h-24zM584 482h24v24h-24zM616 482h24v24h-24zM648 482h24v24h-24zM680 482h24v24h-24zM712 482h24v24h-24zM744 482h24v24h-24zM776 482h24v24h-24zM808 482h24v24h-24zM840 482h24v24h-24zM872 482h24v24h-24zM904 482h24v24h-24zM936 482h24v24h-24zM968 482h24v24h-24zM360 514h24v24h-24zM392 514h24v24h-24zM424 514h24v24h-24zM456 514h24v24h-24zM488 514h24v24h-24zM520 514h24v24h-24zM552 514h24v24h-24zM584 514h24v24h-24zM616 514h24v24h-24zM648 514h24v24h-24zM680 514h24v24h-24zM712 514h24v24h-24zM744 514h24v24h-24zM776 514h24v24h-24zM808 514h24v24h-24zM840 514h24v24h-24zM872 514h24v24h-24zM904 514h24v24h-24zM936 514h24v24h-24zM968 514h24v24h-24zM360 546h24v24h-24zM392 546h24v24h-24zM424 546h24v24h-24zM456 546h24v24h-24zM488 546h24v24h-24zM520 546h24v24h-24zM552 546h24v24h-24zM584 546h24v24h-24zM616 546h24v24h-24zM648 546h24v24h-24zM680 546h24v24h-24zM712 546h24v24h-24zM744 546h24v24h-24zM776 546h24v24h-24zM808 546h24v24h-24zM840 546h24v24h-24zM872 546h24v24h-24zM904 546h24v24h-24zM936 546h24v24h-24zM968 546h24v24h-24zM360 578h24v24h-24zM392 578h24v24h-24zM424 578h24v24h-24zM456 578h24v24h-24zM488 578h24v24h-24zM520 578h24v24h-24zM552 578h24v24h-24zM584 578h24v24h-24zM616 578h24v24h-24zM648 578h24v24h-24zM680 578h24v24h-24zM712 578h24v24h-24zM744 578h24v24h-24zM776 578h24v24h-24zM808 578h24v24h-24zM840 578h24v24h-24zM872 578h24v24h-24zM904 578h24v24h-24zM936 578h24v24h-24zM968 578h24v24h-24zM360 610h24v24h-24zM392 610h24v24h-24zM424 610h24v24h-24zM456 610h24v24h-24zM488 610h24v24h-24zM520 610h24v24h-24zM552 610h24v24h-24zM584 610h24v24h-24zM616 610h24v24h-24zM648 610h24v24h-24zM680 610h24v24h-24zM712 610h24v24h-24zM744 610h24v24h-24zM776 610h24v24h-24zM808 610h24v24h-24zM840 610h24v24h-24zM872 610h24v24h-24zM904 610h24v24h-24zM936 610h24v24h-24zM968 610h24v24h-24zM360 642h24v24h-24zM392 642h24v24h-24zM424 642h24v24h-24zM456 642h24v24h-24zM488 642h24v24h-24zM520 642h24v24h-24zM552 642h24v24h-24zM584 642h24v24h-24zM616 642h24v24h-24zM648 642h24v24h-24zM680 642h24v24h-24zM712 642h24v24h-24zM744 642h24v24h-24zM776 642h24v24h-24zM808 642h24v24h-24zM840 642h24v24h-24zM872 642h24v24h-24zM904 642h24v24h-24zM936 642h24v24h-24zM968 642h24v24h-24zM360 674h24v24h-24zM392 674h24v24h-24zM424 674h24v24h-24zM456 674h24v24h-24zM488 674h24v24h-24zM520 674h24v24h-24zM552 674h24v24h-24zM584 674h24v24h-24zM616 674h24v24h-24zM648 674h24v24h-24zM680 674h24v24h-24zM712 674h24v24h-24zM744 674h24v24h-24zM776 674h24v24h-24zM808 674h24v24h-24zM840 674h24v24h-24zM872 674h24v24h-24zM904 674h24v24h-24zM936 674h24v24h-24zM968 674h24v24h-24zM360 706h24v24h-24zM392 706h24v24h-24zM424 706h24v24h-24zM456 706h24v24h-24zM488 706h24v24h-24zM520 706h24v24h-24zM552 706h24v24h-24zM584 706h24v24h-24zM616 706h24v24h-24zM648 706h24v24h-24zM680 706h24v24h-24zM712 706h24v24h-24zM744 706h24v24h-24zM776 706h24v24h-24zM808 706h24v24h-24zM840 706h24v24h-24zM872 706h24v24h-24zM904 706h24v24h-24zM936 706h24v24h-24zM968 706h24v24h-24zM360 738h24v24h-24zM392 738h24v24h-24zM424 738h24v24h-24zM456 738h24v24h-24zM488 738h24v24h-24zM520 738h24v24h-24zM552 738h24v24h-24zM584 738h24v24h-24zM616 738h24v24h-24zM648 738h24v24h-24zM680 738h24v24h-24zM712 738h24v24h-24zM744 738h24v24h-24zM776 738h24v24h-24zM808 738h24v24h-24zM840 738h24v24h-24zM872 738h24v24h-24zM904 738h24v24h-24zM936 738h24v24h-24zM968 738h24v24h-24zM360 770h24v24h-24zM392 770h24v24h-24zM424 770h24v24h-24zM456 770h24v24h-24zM488 770h24v24h-24zM520 770h24v24h-24zM552 770h24v24h-24zM584 770h24v24h-24zM616 770h24v24h-24zM648 770h24v24h-24zM680 770h24v24h-24zM712 770h24v24h-24zM744 770h24v24h-24zM776 770h24v24h-24zM808 770h24v24h-24zM840 770h24v24h-24zM872 770h24v24h-24zM904 770h24v24h-24zM936 770h24v24h-24zM968 770h24v24h-24zM360 802h24v24h-24zM392 802h24v24h-24zM424 802h24v24h-24zM456 802h24v24h-24zM488 802h24v24h-24zM520 802h24v24h-24zM552 802h24v24h-24zM584 802h24v24h-24zM616 802h24v24h-24zM648 802h24v24h-24zM680 802h24v24h-24zM712 802h24v24h-24zM744 802h24v24h-24zM776 802h24v24h-24zM808 802h24v24h-24zM840 802h24v24h-24zM872 802h24v24h-24zM904 802h24v24h-24zM936 802h24v24h-24zM968 802h24v24h-24zM360 834h24v24h-24zM392 834h24v24h-24zM424 834h24v24h-24zM456 834h24v24h-24zM488 834h24v24h-24zM520 834h24v24h-24zM552 834h24v24h-24zM584 834h24v24h-24zM616 834h24v24h-24zM648 834h24v24h-24zM680 834h24v24h-24zM712 834h24v24h-24zM744 834h24v24h-24zM776 834h24v24h-24zM808 834h24v24h-24zM840 834h24v24h-24zM872 834h24v24h-24zM904 834h24v24h-24zM936 834h24v24h-24zM968 834h24v24h-24zM360 866h24v24h-24zM392 866h24v24h-24zM424 866h24v24h-24zM456 866h24v24h-24zM488 866h24v24h-24zM520 866h24v24h-24zM552 866h24v24h-24zM584 866h24v24h-24zM616 866h24v24h-24zM648 866h24v24h-24zM680 866h24v24h-24zM712 866h24v24h-24zM744 866h24v24h-24zM776 866h24v24h-24zM808 866h24v24h-24zM840 866h24v24h-24zM872 866h24v24h-24zM904 866h24v24h-24zM936 866h24v24h-24zM968 866h24v24h-24zM360 898h24v24h-24zM392 898h24v24h-24zM424 898h24v24h-24zM456 898h24v24h-24zM488 898h24v24h-24zM520 898h24v24h-24zM552 898h24v24h-24zM584 898h24v24h-24zM616 898h24v24h-24zM648 898h24v24h-24zM680 898h24v24h-24zM712 898h24v24h-24zM744 898h24v24h-24zM776 898h24v24h-24zM808 898h24v24h-24zM840 898h24v24h-24zM872 898h24v24h-24zM904 898h24v24h-24zM936 898h24v24h-24zM968 898h24v24h-24z"/></svg>
+
+<p class="t cap" style="left:1063px;--y:368">группа</p><p class="t cap" style="left:1343px;--y:368">на&nbsp;что отвечает</p>
+<div class="hr" style="left:1064px;top:388px;width:760px"></div><b class="t" style="left:1063px;--y:441;font-size:30px">Без рекламы</b><span class="t" style="left:1343px;--y:441;font-size:30px">сколько добавляет вся реклама</span>
+<div class="hr g" style="left:1064px;top:474px;width:760px"></div><b class="t" style="left:1063px;--y:527;font-size:30px">Старые правила</b><span class="t" style="left:1343px;--y:527;font-size:30px">что изменили новые правила</span>
+<div class="hr g" style="left:1064px;top:560px;width:760px"></div><b class="t" style="left:1063px;--y:613;font-size:30px">У&nbsp;направления</b><span class="t" style="left:1343px;--y:613;font-size:30px">сколько добавили его рассылки</span>
+<div class="hr g" style="left:1064px;top:646px;width:760px"></div><b class="t" style="left:1063px;--y:699;font-size:30px">У&nbsp;канала</b><span class="t" style="left:1343px;--y:699;font-size:30px">сколько добавил он&nbsp;один</span>
+<div class="hr g" style="left:1064px;top:732px;width:760px"></div><b class="t" style="left:1063px;--y:785;font-size:30px">У&nbsp;рассылки</b><span class="t" style="left:1343px;--y:785;font-size:30px">сколько добавила она одна</span>
+<div class="hr" style="left:1064px;top:818px;width:760px"></div>
+<b class="t h" style="left:1063px;--y:880">Людей без рекламы<br>в&nbsp;другие тесты не&nbsp;берём</b>
+
+<div class="fl"></div><p class="t foot" style="--lh:30px">Группа без рекламы получает сервисные сообщения и&nbsp;подписки. Размеры групп условные.<br>Авито держит общую группу без маркетинговых рассылок с&nbsp;2022 года: <a href="https://habr.com/ru/companies/avito/articles/918634/">06.2025</a></p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 15. Что держать в центре?">
+<section class="slide" id="s15">
+<p class="t q">Что держать в&nbsp;центре?</p><p class="t sec">Команды <b>15</b></p>
+<h2 class="t">Только то, что ломается на&nbsp;стыке команд</h2>
+
+<svg class="over"><rect x="96" y="466" width="1128" height="252" fill="#0468FF"/><rect x="96" y="304" width="1128" height="6" fill="#0D1B3E"/><rect x="96" y="874" width="1128" height="6" fill="#0D1B3E"/><rect x="96" y="304" width="6" height="576" fill="#0D1B3E"/><rect x="1218" y="304" width="6" height="576" fill="#0D1B3E"/><rect x="657" y="304" width="6" height="162" fill="#0D1B3E"/><rect x="657" y="712" width="6" height="168" fill="#0D1B3E"/><rect x="96" y="466" width="424" height="6" fill="#0D1B3E"/><rect x="612" y="466" width="476" height="6" fill="#0D1B3E"/><rect x="1180" y="466" width="44" height="6" fill="#0D1B3E"/><rect x="96" y="712" width="424" height="6" fill="#0D1B3E"/><rect x="612" y="712" width="476" height="6" fill="#0D1B3E"/><rect x="1180" y="712" width="44" height="6" fill="#0D1B3E"/><rect x="270" y="306" width="220" height="2" fill="#fff"/><rect x="270" y="876" width="220" height="2" fill="#fff"/><rect x="834" y="306" width="220" height="2" fill="#fff"/><rect x="834" y="876" width="220" height="2" fill="#fff"/><rect x="608" y="374" width="4" height="92" fill="#0D1B3E"/><path d="M521 466A92 92 0 0 1 612 375" fill="none" stroke="#0D1B3E" stroke-width="2"/><rect x="608" y="718" width="4" height="92" fill="#0D1B3E"/><path d="M521 718A92 92 0 0 0 612 809" fill="none" stroke="#0D1B3E" stroke-width="2"/><rect x="1176" y="374" width="4" height="92" fill="#0D1B3E"/><path d="M1089 466A92 92 0 0 1 1180 375" fill="none" stroke="#0D1B3E" stroke-width="2"/><rect x="1176" y="718" width="4" height="92" fill="#0D1B3E"/><path d="M1089 718A92 92 0 0 0 1180 809" fill="none" stroke="#0D1B3E" stroke-width="2"/></svg>
+<b class="t h" style="left:136px;--y:364">Новостройки</b><b class="t h" style="left:700px;--y:364">Вторичка</b>
+<b class="t h" style="left:136px;--y:844">Аренда</b><b class="t h" style="left:700px;--y:844">Ипотека</b>
+<b class="t h2s w" style="left:135px;--y:546">Центр, один на&nbsp;всех</b>
+<span class="t txt w" style="left:136px;--y:612">согласия</span><span class="t txt w" style="left:510px;--y:612">частота</span><span class="t txt w" style="left:884px;--y:612">пробная отправка</span><span class="t txt w" style="left:136px;--y:668">календарь рекламы</span><span class="t txt w" style="left:510px;--y:668">контрольные группы</span><span class="t txt w" style="left:884px;--y:668">история отправок</span>
+<p class="t txt" style="left:95px;--y:938">Команды решают, кому и&nbsp;что предложить, и&nbsp;сами запускают</p>
+
+<b class="t h" style="left:1295px;--y:330;--lh:44px">Функция уходит в&nbsp;центр,<br>если хоть одно «да»</b>
+<div class="hr" style="left:1296px;top:400px;width:528px"></div><span class="t n" style="left:1292px;--y:474">1</span><span class="t txt" style="left:1367px;--y:472">касается закона<br>или доверия людей?</span>
+<div class="hr g" style="left:1368px;top:560px;width:456px"></div><span class="t n" style="left:1292px;--y:634">2</span><span class="t txt" style="left:1367px;--y:632">это общий ресурс<br>команд?</span>
+<div class="hr g" style="left:1368px;top:719px;width:456px"></div><span class="t n" style="left:1292px;--y:793">3</span><span class="t txt" style="left:1367px;--y:791">считать надо<br>в&nbsp;одном месте?</span>
+<div class="hr" style="left:1296px;top:878px;width:528px"></div>
+<b class="t h" style="left:1295px;--y:938">Иначе решает команда</b>
+
+<div class="fl"></div><p class="t foot" style="--lh:30px">Моё предложение: как устроены команды ЦИАН, снаружи не&nbsp;видно.<br>Без согласия рекламу слать нельзя: <a href="https://base.garant.ru/12145525/a573badcfa856325a7f6c5597efaaedf/">38-ФЗ, ст.&nbsp;18</a>. В&nbsp;Авито маркетолог сам заводит A/B-тест: <a href="https://habr.com/ru/companies/avito/articles/918634/">06.2025</a></p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 16. Кто за что отвечает?">
+<section class="slide" id="s16">
+<p class="t q">Кто за&nbsp;что отвечает?</p><p class="t sec">Команды <b>16</b></p>
+<h2 class="t">За&nbsp;свои рассылки отвечают направления,<br>за&nbsp;общий доход — Head of&nbsp;Product</h2>
+<p class="t cap" style="left:643px;--y:370">отвечает</p><p class="t cap" style="left:1123px;--y:370">граница</p>
+<div class="row a" style="top:390px"><b class="t h">Кому предложить?</b><b class="t o">направление</b><span class="t s">дойдёт ли до&nbsp;человека, решает платформа</span></div>
+<div class="row" style="top:497px"><b class="t h">Что сказать?</b><b class="t o">направление</b><span class="t s">тон и&nbsp;бренд за&nbsp;маркетингом</span></div>
+<div class="row" style="top:604px"><i class="fill"></i><b class="t h">Сколько дохода добавили?</b><b class="t o w">Head of Product</b><span class="t s">доход своей рассылки за&nbsp;направлением</span></div>
+<div class="row" style="top:711px"><b class="t h">Можно&nbsp;ли писать и&nbsp;сколько?</b><b class="t o">Head of Product</b><span class="t s">исключения только с&nbsp;датой окончания</span></div>
+<div class="hr" style="left:96px;top:818px;width:1728px"></div>
+<b class="t h2s" style="left:94px;--y:914">Премия направлению за&nbsp;добавленный доход, а&nbsp;не&nbsp;за&nbsp;число отправок</b>
+<div class="fl"></div><p class="t foot" style="--lh:30px">Роли условные, ЦИАН их&nbsp;не&nbsp;раскрывает.<br>В&nbsp;Купере за&nbsp;итоговые метрики отвечает руководитель рассылок: <a href="https://mindbox.ru/journal/experts/kuper-analitika/">06.2026</a></p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 17. Как решать споры?">
+<section class="slide" id="s17">
+<p class="t q">Как решать споры?</p><p class="t sec">Команды <b>17</b></p>
+<h2 class="t">Сначала правило, потом эксперимент,<br>раз в&nbsp;квартал пересмотр квот</h2>
+<div class="fill" style="left:96px;top:340px;width:460px;height:270px"></div><b class="t h2s w" style="left:123px;--y:402">Правило</b><b class="t w" style="left:124px;--y:452">сразу и&nbsp;автоматически</b><p class="t w" style="left:124px;--y:534;font-size:30px">по&nbsp;согласию, частоте<br>и&nbsp;пяти правилам слайда&nbsp;9</p>
+<div class="fill grey" style="left:730px;top:340px;width:460px;height:270px"></div><b class="t h2s" style="left:757px;--y:402">Эксперимент</b><b class="t" style="left:758px;--y:452">на&nbsp;небольшой группе</b><p class="t" style="left:758px;--y:534;font-size:30px">решает сравнение<br>с&nbsp;контрольной группой</p>
+<div class="fill grey" style="left:1364px;top:340px;width:460px;height:270px"></div><b class="t h2s" style="left:1391px;--y:402">Квоты</b><b class="t" style="left:1392px;--y:452">раз в&nbsp;квартал</b><p class="t" style="left:1392px;--y:534;font-size:30px">по&nbsp;целям бизнеса<br>и&nbsp;добавленному доходу</p>
+<p class="t cap ar" style="left:576px">не&nbsp;решило</p><p class="t cap ar" style="left:1210px">не&nbsp;решил</p>
+<svg class="over"><path class="p" d="M564 475H724" marker-end="url(#ah)"/><path class="p" d="M1198 475H1358" marker-end="url(#ah)"/></svg>
+<div class="hr" style="left:96px;top:672px;width:1728px"></div>
+<p class="t h" style="left:95px;--y:730">Что скажут команды</p>
+<p class="t mute" style="left:95px;--y:824">«Нас вытеснят из&nbsp;пуша»</p><b class="t" style="left:163px;--y:884">кто не&nbsp;добрал квоту,<br>идёт раньше</b>
+<p class="t mute" style="left:729px;--y:824">«Бренду не&nbsp;останется места»</p><b class="t" style="left:797px;--y:884">у&nbsp;бренда своя квота</b>
+<p class="t mute" style="left:1363px;--y:824">«Что мы получим?»</p><b class="t" style="left:1431px;--y:884">свою квоту и&nbsp;замер<br>своего вклада</b>
+<svg class="over"><path class="p" d="M96 874H146" marker-end="url(#ah)"/><path class="p" d="M730 874H780" marker-end="url(#ah)"/><path class="p" d="M1364 874H1414" marker-end="url(#ah)"/></svg>
+<div class="fl"></div><p class="t foot">Моё предложение</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 18. Как включать новые правила?">
+<section class="slide" id="s18">
+<p class="t q">Как включать новые правила?</p><p class="t sec">Запуск <b>18</b></p>
+<h2 class="t">Ступенями: 10, 50, 95% людей</h2>
+<p class="t lead">Синим — новые правила, 5% навсегда на&nbsp;старых</p>
+<b class="t m" style="left:95px">Месяц&nbsp;1</b><b class="t m" style="left:453px">Месяц&nbsp;2</b><b class="t m" style="left:811px">Месяц&nbsp;3</b><b class="t m" style="left:1169px">Месяцы 4–6</b><b class="t m" style="left:1527px">Месяц&nbsp;12</b>
+<div class="c" style="left:96px"><b class="t num" style="--y:358">0<small>%</small></b></div>
+<div class="c" style="left:454px"><i style="height:38px"></i><b class="t num" style="--y:320">10<small>%</small></b></div>
+<div class="c" style="left:812px"><i style="height:190px"></i><b class="t num w" style="--y:358">50<small>%</small></b></div>
+<div class="c" style="left:1170px"><i style="height:361px"></i><b class="t num w" style="--y:358">95<small>%</small></b></div>
+<div class="c" style="left:1528px"><i style="height:361px"></i><b class="t num w" style="--y:358">95<small>%</small></b></div>
+<svg class="over"><path class="p" d="M398 540H446" marker-end="url(#ah)"/><path class="p" d="M756 540H804" marker-end="url(#ah)"/><path class="p" d="M1114 540H1162" marker-end="url(#ah)"/><path class="p" d="M1472 540H1520" marker-end="url(#ah)"/></svg>
+<p class="t d" style="left:95px">наблюдаем,<br>запрещённое<br>останавливаем</p>
+<p class="t d" style="left:453px">частота и&nbsp;пробная<br>отправка</p>
+<p class="t d" style="left:811px">первая версия готова</p>
+<p class="t d" style="left:1169px">подключаем каналы,<br>модели наблюдают</p>
+<p class="t d" style="left:1527px">модели решают, если<br>обыграли правила</p>
+<div class="hr" style="left:96px;top:868px;width:1728px"></div>
+<p class="t" style="left:95px;--y:914;--lh:40px;font-size:30px"><b>Вперёд,</b> если у&nbsp;каждого направления доход, звонки и&nbsp;заявки<br>не&nbsp;хуже, чем на&nbsp;старых, отписок и&nbsp;жалоб не&nbsp;больше</p>
+<p class="t" style="left:1169px;--y:914;--lh:40px;font-size:30px"><b>Назад,</b> если любое направление просело<br>ниже порога, отписок или жалоб больше</p>
+<div class="fl"></div><p class="t foot" style="--lh:30px">Доли и&nbsp;сроки — предположение. Группа без рекламы в&nbsp;них не&nbsp;входит. О&nbsp;пороге просадки договариваемся<br>с&nbsp;направлениями в&nbsp;первый месяц. Модели — алгоритмы, которые учатся на&nbsp;прошлых откликах</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 19. Что войдёт в первую версию?">
+<section class="slide" id="s19">
+<p class="t q">Что войдёт в&nbsp;первую версию?</p><p class="t sec">Запуск <b>19</b></p>
+<h2 class="t">За&nbsp;три месяца: согласия, частота, пробная отправка, замер</h2>
+<p class="t lead">Пуш, почта и&nbsp;уведомления в&nbsp;приложении, все направления. Ярким — пункты заголовка</p>
+<p class="t cap" style="left:1055px;--y:320">месяц&nbsp;1</p><p class="t cap" style="left:1311px;--y:320">месяц&nbsp;2</p><p class="t cap" style="left:1567px;--y:320">месяц&nbsp;3</p>
+<div class="hr" style="left:96px;top:338px;width:1728px"></div><b class="t h" style="left:95px;--y:377">Не&nbsp;нарушаем</b>
+<span class="t s" style="left:479px;--y:377">реестр согласий</span><i class="fill" style="left:1056px;top:355px;width:256px;height:24px"></i>
+<span class="t s" style="left:479px;--y:417">правило: запуск через эксперимент</span><i class="fill soft" style="left:1056px;top:395px;width:256px;height:24px"></i>
+<div class="hr g" style="left:96px;top:434px;width:1728px"></div><b class="t h" style="left:95px;--y:473">Не&nbsp;слишком часто</b>
+<span class="t s" style="left:479px;--y:473">платформа сама распознаёт рекламу</span><i class="fill soft" style="left:1056px;top:451px;width:256px;height:24px"></i>
+<span class="t s" style="left:479px;--y:513">реже перегруженным</span><i class="fill" style="left:1312px;top:491px;width:256px;height:24px"></i>
+<span class="t s" style="left:479px;--y:553">календарь рекламы</span><i class="fill soft" style="left:1312px;top:531px;width:256px;height:24px"></i>
+<span class="t s" style="left:479px;--y:593">своя частота у&nbsp;каналов</span><i class="fill soft" style="left:1312px;top:571px;width:512px;height:24px"></i>
+<span class="t s" style="left:479px;--y:633">квоты, слайд&nbsp;9</span><i class="fill soft" style="left:1568px;top:611px;width:256px;height:24px"></i>
+<div class="hr g" style="left:96px;top:650px;width:1728px"></div><b class="t h" style="left:95px;--y:689">По&nbsp;делу</b>
+<span class="t s" style="left:479px;--y:689">причины отписок</span><i class="fill soft" style="left:1056px;top:667px;width:768px;height:24px"></i>
+<span class="t s" style="left:479px;--y:729">пробная отправка</span><i class="fill" style="left:1312px;top:707px;width:256px;height:24px"></i>
+<span class="t s" style="left:479px;--y:769">семь этапов, слайд&nbsp;4</span><i class="fill soft" style="left:1312px;top:747px;width:512px;height:24px"></i>
+<div class="hr g" style="left:96px;top:786px;width:1728px"></div><b class="t h" style="left:95px;--y:825">Видно и&nbsp;измеримо</b>
+<span class="t s" style="left:479px;--y:825">история отправок</span><i class="fill soft" style="left:1056px;top:803px;width:256px;height:24px"></i>
+<span class="t s" style="left:479px;--y:865">контрольные группы</span><i class="fill" style="left:1056px;top:843px;width:768px;height:24px"></i>
+<span class="t s" style="left:479px;--y:905">база экспериментов</span><i class="fill soft" style="left:1056px;top:883px;width:768px;height:24px"></i>
+<span class="t s" style="left:479px;--y:945">ответ команде, почему не&nbsp;ушло</span><i class="fill soft" style="left:1312px;top:923px;width:256px;height:24px"></i>
+<div class="fl"></div><p class="t foot">Сроки — предположение. Моделей в&nbsp;первой версии нет, им&nbsp;пока не&nbsp;на&nbsp;чем учиться</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 20. Что отложить?">
+<section class="slide" id="s20">
+<p class="t q">Что отложить?</p><p class="t sec">Запуск <b>20</b></p>
+<h2 class="t">Баннеры, модели, СМС и&nbsp;ещё пять пунктов</h2>
+<p class="t cap" style="left:187px;--y:316">что отложил</p><b class="t blue" style="left:1007px;--y:316;font-size:28px">когда вернусь</b>
+<div class="row a" style="top:336px"><span class="t n">01</span><b class="t h">Баннеры, места в&nbsp;продукте, аукцион</b><span class="t s">пуш, почта, уведомления работают стабильно</span></div>
+<div class="row" style="top:414px"><span class="t n">02</span><b class="t h">Новые каналы, например сторис</b><span class="t s">пройдут небольшой тест</span></div>
+<div class="row" style="top:492px"><span class="t n">03</span><b class="t h">Модели отклика</b><span class="t s">накопится история за&nbsp;три месяца</span></div>
+<div class="row" style="top:570px"><span class="t n">04</span><b class="t h">Выбор сообщения моделью</b><span class="t s">модель в&nbsp;наблюдении обыграла правила</span></div>
+<div class="row" style="top:648px"><span class="t n">05</span><b class="t h">Тексты и&nbsp;картинки от&nbsp;ИИ</b><span class="t s">проверены тон и&nbsp;бренд</span></div>
+<div class="row" style="top:726px"><span class="t n">06</span><b class="t h">Реклама в&nbsp;СМС</b><span class="t s">добавленный доход покроет цену, есть согласие</span></div>
+<div class="row" style="top:804px"><span class="t n">07</span><b class="t h">Рассылки риелторам и&nbsp;застройщикам</b><span class="t s">согласованы цели и&nbsp;договоры</span></div>
+<div class="row" style="top:882px"><span class="t n">08</span><b class="t h">Запуск без помощи центра</b><span class="t s">готовы шаблоны и&nbsp;лимит аудиторий</span></div>
+<svg class="over"><path class="p b" d="M888 377H978" marker-end="url(#ahb)"/><path class="p b" d="M888 455H978" marker-end="url(#ahb)"/><path class="p b" d="M888 533H978" marker-end="url(#ahb)"/><path class="p b" d="M888 611H978" marker-end="url(#ahb)"/><path class="p b" d="M888 689H978" marker-end="url(#ahb)"/><path class="p b" d="M888 767H978" marker-end="url(#ahb)"/><path class="p b" d="M888 845H978" marker-end="url(#ahb)"/><path class="p b" d="M888 923H978" marker-end="url(#ahb)"/></svg>
+<div class="fl"></div><p class="t foot">Моё решение</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 21. Что будет через 3 и 6 месяцев?">
+<section class="slide" id="s21">
+<p class="t q">Что будет через 3 и&nbsp;6&nbsp;месяцев?</p><p class="t sec">Запуск <b>21</b></p>
+<h2 class="t">Через 3&nbsp;месяца половина людей на&nbsp;новых правилах,<br>через 6&nbsp;доход растёт, отписок меньше</h2>
+
+<b class="t h top" style="left:95px">Через 3&nbsp;месяца</b>
+<div class="share" style="left:96px"><i style="width:402px"></i></div>
+<b class="t num big" style="left:88px">50<small>%</small></b><b class="t h" style="left:419px;--y:514">людей на&nbsp;новых<br>правилах</b>
+<div class="hr g" style="left:96px;top:594px;width:804px"></div>
+<b class="t num" style="left:92px;--y:686">90<small>%</small></b><p class="t txt" style="left:419px;--y:645">рассылок запускаем<br>экспериментом</p>
+<div class="hr g" style="left:96px;top:716px;width:804px"></div>
+<b class="t num" style="left:92px;--y:808">100<small>%</small></b><p class="t txt" style="left:419px;--y:767">массовых рассылок по&nbsp;новым<br>правилам проходят пробу</p>
+<div class="hr g" style="left:96px;top:838px;width:804px"></div>
+<p class="t txt" style="left:419px;--y:889">известны причины отписок</p>
+
+<b class="t h top" style="left:1019px">Через 6&nbsp;месяцев</b>
+<div class="share" style="left:1020px"><i style="width:764px"></i></div>
+<b class="t num big" style="left:1012px">95<small>%</small></b><b class="t h" style="left:1343px;--y:514">людей на&nbsp;новых<br>правилах</b>
+<div class="hr g" style="left:1020px;top:594px;width:804px"></div>
+<p class="t txt" style="left:1019px;--y:645">добавленный доход растёт там,<br>где его уже мерили</p>
+<div class="hr g" style="left:1020px;top:716px;width:804px"></div>
+<p class="t txt" style="left:1019px;--y:767">в&nbsp;остальных каналах появились замеры<br>с&nbsp;контрольной группой и&nbsp;виден рост</p>
+<div class="hr g" style="left:1020px;top:838px;width:804px"></div>
+<p class="t txt" style="left:1019px;--y:889">отписок меньше, чем на&nbsp;старых правилах,<br>жалоб не&nbsp;больше</p>
+
+<div class="fl"></div><p class="t foot">Цели и&nbsp;доли — моё предложение. Отписки считал на&nbsp;тысячу отправок</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 22. Что может сорваться?">
+<section class="slide" id="s22">
+<p class="t q">Что может сорваться?</p><p class="t sec">Запуск <b>22</b></p>
+<h2 class="t">Правила хуже старых, обход платформы, мало согласий</h2>
+<p class="t cap" style="left:95px;--y:300">цепочка до&nbsp;запуска</p>
+<div class="b" style="left:96px"><p class="t">решение<br>руководства</p></div>
+<div class="b" style="left:454px"><p class="t">правила<br>запуска</p></div>
+<div class="b" style="left:812px"><p class="t">реестр<br>согласий</p></div>
+<div class="b" style="left:1170px"><p class="t">инженеры<br>команд</p></div>
+<div class="b" style="left:1528px"><p class="t">запуск<br>по&nbsp;ступеням</p></div>
+<svg class="over"><path class="p" d="M398 372H446" marker-end="url(#ah)"/><path class="p" d="M756 372H804" marker-end="url(#ah)"/><path class="p" d="M1114 372H1162" marker-end="url(#ah)"/><path class="p" d="M1472 372H1520" marker-end="url(#ah)"/></svg>
+<p class="t cap" style="left:515px;--y:496">сигнал</p><b class="t cap blue" style="left:1189px;--y:496">в&nbsp;тот&nbsp;же день</b>
+<div class="row a" style="top:516px"><span class="t n">01</span><b class="t h">Новые правила<br>хуже старых</b><p class="t txt s">одно из&nbsp;направлений просело<br>сильнее, чем договорились</p><i></i><b class="t m">ступень назад,<br>разбор</b></div>
+<div class="row" style="top:660px"><span class="t n">02</span><b class="t h">Команда шлёт<br>в&nbsp;обход</b><p class="t txt s">доставлено больше, чем отправила<br>платформа, разница больше 3%</p><i></i><b class="t m">её реклама<br>на&nbsp;паузе</b></div>
+<div class="row" style="top:804px"><span class="t n">03</span><b class="t h">Реестр согласий<br>не&nbsp;готов</b><p class="t txt s">через месяц собрано меньше<br>половины согласий на&nbsp;пуш</p><i></i><b class="t m">нет в&nbsp;реестре —<br>не&nbsp;шлём рекламу</b></div>
+<div class="fl"></div><p class="t foot">Пороги — предположение. Если руководство откажет, платформа сначала будет только советовать</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 23. Чего не хватает?">
+<section class="slide" id="s23">
+<p class="t q">Чего не&nbsp;хватает?</p><p class="t sec">Вопросы и&nbsp;источники <b>23</b></p>
+<h2 class="t">Трёх ответов, которые есть только у&nbsp;ЦИАН</h2>
+<div class="hr" style="left:96px;top:300px;width:536px"></div><div class="hr" style="left:692px;top:300px;width:536px"></div><div class="hr" style="left:1288px;top:300px;width:536px"></div>
+<span class="t n" style="left:92px;--y:372">1</span><span class="t n" style="left:688px;--y:372">2</span><span class="t n" style="left:1284px;--y:372">3</span>
+<p class="t" style="left:95px;--y:448;--lh:46px;font-size:36px;letter-spacing:-.008em">Сколько рекламы человек<br>получает в&nbsp;каждом канале<br>и&nbsp;кто попал в&nbsp;эти&nbsp;14%?</p>
+<p class="t" style="left:691px;--y:448;--lh:46px;font-size:36px;letter-spacing:-.008em">Сколько дохода рассылки<br>приносят сейчас?</p>
+<p class="t" style="left:1287px;--y:448;--lh:46px;font-size:36px;letter-spacing:-.008em">Как рассылки делят внимание<br>с&nbsp;платными размещениями<br>и&nbsp;баннерами застройщиков?</p>
+<div class="fill" style="left:96px;top:624px;width:1728px;height:312px"></div>
+<p class="t w txt" style="left:135px;--y:690">Главное предположение</p>
+<b class="t w" style="left:133px;--y:768;--lh:66px;font-size:56px;letter-spacing:-.02em">В&nbsp;ЦИАН ещё никто не&nbsp;решает за&nbsp;все команды,<br>кто и&nbsp;когда пишет человеку</b>
+<p class="t w txt" style="left:135px;--y:896">Если уже решают, останется замерить доход рассылок</p>
+<div class="fl"></div><p class="t foot">14% получателей видят три и&nbsp;больше рекламных сообщений в&nbsp;сутки, это из&nbsp;условия задания</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 24. Что сейчас сделал бы иначе?добавлено после сдачи">
+<section class="slide" id="s24">
+<p class="t q">Что сейчас сделал&nbsp;бы иначе?<span style="margin-left:28px;font-size:28px;font-weight:400;letter-spacing:0;color:var(--mute)">добавлено после сдачи</span></p><p class="t sec">Вопросы и&nbsp;источники <b>24</b></p>
+<h2 class="t">Поменял&nbsp;бы пять решений</h2>
+<p class="t cap" style="left:719px;--y:310">сдал</p><b class="t cap blue" style="left:1257px;--y:310">сейчас</b>
+<div class="row a" style="top:332px"><span class="t n">01</span><b class="t h">Человек замолчал в&nbsp;аренде</b><p class="t txt s">спросить через 21&nbsp;день</p><b class="t m">через несколько дней</b></div>
+<div class="row" style="top:454px"><span class="t n">02</span><b class="t h">Пробная отправка</b><p class="t txt s two">отклик против обычного<br>для канала</p><b class="t m">против обычного для этапа</b></div>
+<div class="row" style="top:576px"><span class="t n">03</span><b class="t h">Отписки</b><p class="t txt s">на&nbsp;тысячу отправок</p><b class="t m">на&nbsp;тысячу людей</b></div>
+<div class="row" style="top:698px"><span class="t n">04</span><b class="t h">Выход на&nbsp;95% людей</b><p class="t txt s">если не&nbsp;стало хуже</p><b class="t m two">у&nbsp;всех направлений не&nbsp;хуже и&nbsp;хоть<br>у&nbsp;одного звонков и&nbsp;заявок больше</b></div>
+<div class="row" style="top:820px"><span class="t n">05</span><b class="t h">Отправка в&nbsp;обход</b><p class="t txt s">реклама команды на&nbsp;паузе</p><b class="t m two">доступ к&nbsp;отправке<br>только у&nbsp;платформы</b></div>
+<svg class="over"><path class="p b" d="M1168 394H1234" marker-end="url(#ahb)"/><path class="p b" d="M1168 516H1234" marker-end="url(#ahb)"/><path class="p b" d="M1168 638H1234" marker-end="url(#ahb)"/><path class="p b" d="M1168 760H1234" marker-end="url(#ahb)"/><path class="p b" d="M1168 882H1234" marker-end="url(#ahb)"/></svg>
+<div class="fl"></div><p class="t foot">Почему так, написал в&nbsp;статье «Тестовое в&nbsp;ЦИАН на&nbsp;Head of&nbsp;Product: разбор кейса по&nbsp;7&nbsp;блокам»</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+<div class="pg-fr" role="group" aria-label="Слайд 25. Откуда цифры?">
+<section class="slide" id="s25">
+<p class="t q">Откуда цифры?</p><p class="t sec">Вопросы и&nbsp;источники <b>25</b></p>
+<h2 class="t">Факты по&nbsp;ссылкам, остальное из&nbsp;условия задания<br>или моё предположение</h2>
+<p class="t cap" style="left:95px;--y:348">источник</p><p class="t cap" style="left:811px;--y:348">что взял</p><p class="t cap" style="left:1631px;--y:348">слайды</p>
+<div class="row a" style="top:368px"><a class="t l" href="https://ir.ciangroup.ru/files/ru/cian-q2-2026-financial-results-rus.pdf">Отчёт ЦИАН, 1-е&nbsp;полугодие 2026</a><p class="t s">доли выручки, цена звонка, час пуша</p><p class="t n">3, 4, 6, 7</p></div>
+<div class="row" style="top:426px"><a class="t l" href="https://habr.com/ru/companies/cian/articles/1087358/">Блог ЦИАН, 09.2026</a><p class="t s">пуш с&nbsp;конкретным объявлением</p><p class="t n">5</p></div>
+<div class="row" style="top:484px"><a class="t l" href="https://base.garant.ru/12145525/a573badcfa856325a7f6c5597efaaedf/">38-ФЗ, ст.&nbsp;18</a><p class="t s">реклама только с&nbsp;согласия</p><p class="t n">15</p></div>
+<div class="row" style="top:542px"><a class="t l" href="https://habr.com/ru/companies/tbank/articles/838148/">Т-Банк, 08.2024</a><p class="t s">реже самым раздражённым</p><p class="t n">8</p></div>
+<div class="row" style="top:600px"><a class="t l" href="https://kod.ru/marketingovy-optimizator-gazprombank">Газпромбанк, 11.2024</a><p class="t s">планки числа сообщений</p><p class="t n">9</p></div>
+<div class="row" style="top:658px"><a class="t l" href="https://habr.com/ru/companies/megafon/articles/773722/">МегаФон, 11.2023</a><p class="t s">почему короткий замер обманывает</p><p class="t n">11</p></div>
+<div class="row" style="top:716px"><a class="t l" href="https://habr.com/ru/companies/avito/articles/918634/">Авито, 06.2025</a><p class="t s">группа без рекламы, тест заводит маркетолог</p><p class="t n">14, 15</p></div>
+<div class="row" style="top:774px"><a class="t l" href="https://mindbox.ru/journal/experts/kuper-analitika/">Купер, 06.2026</a><p class="t s">кто отвечает за&nbsp;метрики</p><p class="t n">16</p></div>
+<div class="hr" style="left:96px;top:832px;width:1728px"></div>
+<a class="t h2s blue go" style="left:94px" href="https://aksenovyuri2.github.io/new/">Сданная версия на&nbsp;10&nbsp;слайдов</a>
+<a class="t h2s blue go" style="left:810px" href="https://aksenovyuri2.github.io/new/shablon-7-blokov.pdf">Шаблон для своего тестового</a>
+<div class="fl"></div><p class="t foot">Цифры в&nbsp;задании условные, так в&nbsp;нём и&nbsp;сказано</p><p class="t by">Юрий Аксенов · тестовое в&nbsp;ЦИАН</p>
+</section>
+</div>
+</main>
+<div class="pg-bar"><a href="#s01">К началу</a><a href="prezentaciya-cian.pdf">Скачать PDF</a></div>
+<script>
+(function(){var f=[].slice.call(document.querySelectorAll('.pg-fr')),r=document.documentElement;
+function fit(){r.style.setProperty('--k',f[0].clientWidth/1920)}
+addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,200)});fit();
+function cur(){var m=innerHeight/2,b=0,d=1e9;f.forEach(function(e,i){var q=e.getBoundingClientRect(),c=Math.abs((q.top+q.bottom)/2-m);if(c<d){d=c;b=i}});return b}
+addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var s=['ArrowRight','PageDown',' '].indexOf(e.key)>=0?1:['ArrowLeft','PageUp'].indexOf(e.key)>=0?-1:0;
+if(!s)return;if(e.key===' '&&e.shiftKey)s=-1;var n=Math.max(0,Math.min(f.length-1,cur()+s));e.preventDefault();f[n].scrollIntoView({block:'center'})})})();
+</script></body></html>
